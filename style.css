@@ -512,3 +512,4 @@ footer{background:#14161A;border-top:0;color:#B9BCC6}footer a{color:#B9BCC6}
 .fl-play svg{width:28px;height:28px;fill:#fff;margin-left:4px}
 .fl-box.paused .fl-play{display:grid}
 .fl-sound{position:absolute;right:14px;bottom:14px;z-index:3;border:0;border-radius:100px;padding:8px 16px;font:700 .85rem/1 var(--corps);cursor:pointer;background:rgba(10,8,32,.8);color:#fff}
+.film-lab{display:block;font:500 .74rem/1 ui-monospace,Menlo,monospace;letter-spacing:.22em;text-transform:uppercase;color:var(--ambre);margin-bottom:12px}.film h2{text-transform:uppercase;font-weight:800;line-height:.98}.film h2 em{font-style:normal;background:linear-gradient(90deg,var(--ambre),var(--magenta));-webkit-background-clip:text;background-clip:text;color:transparent}
