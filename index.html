@@ -336,7 +336,7 @@ if(!rm&&'IntersectionObserver' in window){new IntersectionObserver(function(e){e
         <div class="crm-band">
       <div><span class="crm-k">Création de CRM</span><p>Un outil pour suivre vos contacts, prospects et clients, conçu pour votre activité.</p></div>
       <div class="crm-p"><strong>49,99&nbsp;€ <small>TTC / mois</small></strong></div>
-      <div class="crm-a"><a class="btn btn-dark" href="#contact" data-formule="Création de CRM">Demander cette offre</a><a class="crm-more" href="/offres/creation-crm">Voir le détail de cette offre <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg></a></div>
+      <div class="crm-a"><a class="btn btn-dark" href="#contact" data-formule="Création de CRM" data-commande="1">Commander le CRM</a><a class="crm-more" href="/offres/creation-crm">Voir le détail de cette offre <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg></a></div>
     </div>
     <p class="fine" id="fine">Création d’identité visuelle (logo, charte graphique) et visuels sur mesure en option, sur devis.</p>
   </div>
@@ -616,8 +616,9 @@ if(!rm&&'IntersectionObserver' in window){new IntersectionObserver(function(e){e
   try { if (/[?&]paiement=1/.test(location.search)) PAIEMENT_EN_LIGNE = true; } catch (e) {}
   var PAYLINKS = {
     'Essentiel': {'24': 'https://buy.stripe.com/4gM3cvam89NK49b7qm83C0c', '12': 'https://buy.stripe.com/cNi28rdyk8JG6hjdOK83C0d', 'cash': 'https://buy.stripe.com/5kQ00j51O3pm8pr11Y83C09'},
-    'Vitrine': {},
+    'Vitrine': {'24': 'https://buy.stripe.com/8x214ngKwe40eNP9yu83C0i', '12': 'https://buy.stripe.com/dRm5kD9i41he9tvbGC83C0j', 'cash': 'https://buy.stripe.com/00w6oHcugcZW9tv11Y83C0k'},
     'Agenda et réservations': {'24': 'https://buy.stripe.com/4gM9AT51O6By8prbGC83C0g', '12': 'https://buy.stripe.com/aFaaEXdyk4tq213eSO83C0h', 'cash': 'https://buy.stripe.com/6oUfZh79W5xubBDcKG83C0b'},
+    'Création de CRM': {'24': 'https://buy.stripe.com/8x200j51O0dadJLbGC83C0l', '12': 'https://buy.stripe.com/4gM9AT79WaRObBD5ie83C0m', 'cash': 'https://buy.stripe.com/5kQ9ATam84tqgVXeSO83C0n'},
     'Boutique en ligne': {'24': 'https://buy.stripe.com/28E14ngKwf84eNPaCy83C06', '12': 'https://buy.stripe.com/00w14n0Ly9NKgVX26283C07', 'cash': 'https://buy.stripe.com/8x27sLgKw1he6hj11Y83C08'}
   };
   function showPayNext(sj, md){
@@ -631,7 +632,7 @@ if(!rm&&'IntersectionObserver' in window){new IntersectionObserver(function(e){e
   }
 
   /* Commande : même formulaire, avec récapitulatif et accord */
-  var PRICED = {'Essentiel': 2999, 'Vitrine': 4999, 'Agenda et réservations': 7999, 'Boutique en ligne': 8999};
+  var PRICED = {'Essentiel': 2999, 'Vitrine': 4999, 'Agenda et réservations': 7999, 'Boutique en ligne': 8999, 'Création de CRM': 4999};
   var MODE_TXT = {'24': 'en mensualités, engagement de 24 mois', '12': 'en mensualités, engagement de 12 mois', 'cash': 'comptant pour 24 mois'};
   function recapText(){
     var sj = document.getElementById('sujet').value, md = document.getElementById('mode').value;
@@ -664,7 +665,7 @@ if(!rm&&'IntersectionObserver' in window){new IntersectionObserver(function(e){e
     a.addEventListener('click', function(){ var s = document.getElementById('sujet'); if (s) s.value = a.dataset.formule; var m = document.getElementById('mode'); if (m) m.value = a.dataset.commande ? PAY : ''; updateOrder(); });
   });
   var qf = new URLSearchParams(location.search).get('formule');
-  if (qf) { var s0 = document.getElementById('sujet'); if (s0) s0.value = qf; }
+  if (qf) { var s0 = document.getElementById('sujet'); if (s0) { s0.value = qf; updateOrder(); } }
   renderPay();
 
   /* Formulaire de contact */
