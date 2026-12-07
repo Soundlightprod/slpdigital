@@ -106,7 +106,6 @@ header.top{background:rgba(244,239,230,.88);border-bottom:1px solid var(--trait)
 .film-lab{color:var(--bronze-t);font:600 .72rem/1 var(--corps);letter-spacing:.26em}
 .film h2{text-transform:none;font:380 clamp(2.2rem,4.4vw,3.8rem)/1 var(--titre);letter-spacing:-.03em;color:var(--anthracite)}
 .film h2 em{background:none;-webkit-background-clip:initial;background-clip:initial;color:var(--terracotta);font-style:italic;font-weight:400}
-.fl-box video,.fl-box{filter:sepia(.9) saturate(1.35) hue-rotate(-34deg) brightness(.95)}
 .fl-sound,.fl-play{filter:none}
 .fl-box{border-radius:24px;border:0;box-shadow:0 50px 90px -50px rgba(41,40,36,.8),0 0 0 1px rgba(143,94,50,.25)}
 .fl-play{border-color:var(--bronze-l);background:rgba(41,40,36,.72)}
