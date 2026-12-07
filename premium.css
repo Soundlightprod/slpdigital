@@ -431,3 +431,20 @@ h1 em,h2 em{font-weight:500;letter-spacing:-.01em}
 @media(max-width:700px){.pont-g{grid-template-columns:repeat(2,1fr)}.pont-g figure,.pont-g figure:nth-child(even),.pont-g figure:last-child{aspect-ratio:3/4;flex-direction:initial;border-radius:18px}.pont-g figcaption b{font-size:1.15rem}.pont-g figcaption span{display:none}}
 .band-clair{margin:0 0 40px;aspect-ratio:21/7}
 @media(max-width:700px){.pont-g figure:last-child{grid-column:1/-1;aspect-ratio:16/9}}
+
+/* ======== Univers avec photos / vraies captures (v12) ======== */
+.fam-c,.fam-1,.fam-2,.fam-3,.fam-4{background:#FBF7EF;color:var(--anthracite);border:1px solid rgba(41,40,36,.16);border-radius:22px;padding:12px 12px 24px;min-height:0;gap:10px;text-align:left;box-shadow:none}
+.fam-img{display:block;aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:var(--champagne);margin-bottom:8px}
+.fam-img img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.fam-3 .fam-img img,.fam-4 .fam-img img{object-position:center;filter:sepia(.1) saturate(.94)}
+.fam-c:hover .fam-img img{transform:scale(1.05)}
+.fam-c>svg,.fam-c>.fam-n svg{display:none}
+.fam-n{margin:6px 0 0;padding:0 14px;text-align:left;color:var(--terracotta);opacity:1}
+.fam-c h3,.fam-c strong,.fam-c p{text-align:left;padding:0 14px}
+.fam-c h3{font-size:1.55rem}
+.fam-go{margin:auto 14px 0;justify-content:flex-start;color:var(--terracotta)}
+.fam-img{aspect-ratio:2/1}
+.fam-img img{object-position:center top}
+.fam-c svg:first-of-type,.fam-3 svg:first-of-type,.fam-4 svg:first-of-type{display:none}
+.fam-go svg{display:block;width:16px;height:16px;margin:0;color:inherit}
+.fam-c .fam-go svg:first-of-type{display:block}
