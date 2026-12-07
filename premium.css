@@ -416,3 +416,18 @@ h1 em,h2 em{font-weight:500;letter-spacing:-.01em}
 .band-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 32%;display:block;filter:sepia(.1) saturate(.92)}
 .band-photo figcaption{left:0;right:0;bottom:0;max-width:none;padding:60px 34px 26px;border-radius:0;background:linear-gradient(180deg,transparent,rgba(41,40,36,.78));backdrop-filter:none;-webkit-backdrop-filter:none;font:italic 400 clamp(1.3rem,2.6vw,2.1rem)/1.15 var(--titre)}
 @media(max-width:980px){.hero-photo{aspect-ratio:4/3;order:-1}.band-photo{aspect-ratio:16/10;border-radius:22px}}
+
+/* ======== Métiers en photos (v11) ======== */
+.pont-g{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(12px,1.4vw,22px);border-top:0;counter-reset:pt}
+.pont-g figure,.pont-g figure:nth-child(even),.pont-g figure:last-child{display:block;position:relative;margin:0;padding:0;min-height:0;border:0;border-radius:22px;overflow:hidden;aspect-ratio:3/4.1;background:var(--anthracite2);box-shadow:0 30px 50px -34px rgba(0,0,0,.7);transition:transform .5s}
+.pont-g figure:hover{transform:translateY(-6px);background:var(--anthracite2)}
+.pont-g figure::before{display:none}
+.pont-g figure::after{display:block;content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(41,40,36,.88) 100%);pointer-events:none}
+.pont-g img{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:sepia(.1) saturate(.94)}
+.pont-g figcaption{position:absolute;left:0;right:0;bottom:0;z-index:2;display:grid;gap:6px;padding:18px 18px 20px}
+.pont-g figcaption b{font:400 1.4rem/1.15 var(--titre);color:#F6EEDF}
+.pont-g figcaption span{font-size:.84rem;line-height:1.4;color:#E4D9C6}
+@media(max-width:1000px){.pont-g{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:700px){.pont-g{grid-template-columns:repeat(2,1fr)}.pont-g figure,.pont-g figure:nth-child(even),.pont-g figure:last-child{aspect-ratio:3/4;flex-direction:initial;border-radius:18px}.pont-g figcaption b{font-size:1.15rem}.pont-g figcaption span{display:none}}
+.band-clair{margin:0 0 40px;aspect-ratio:21/7}
+@media(max-width:700px){.pont-g figure:last-child{grid-column:1/-1;aspect-ratio:16/9}}
