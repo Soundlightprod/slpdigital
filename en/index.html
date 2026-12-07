@@ -254,8 +254,8 @@ if(!rm&&'IntersectionObserver' in window){new IntersectionObserver(function(e){e
         <span class="tag">Most popular</span>
         <h3>Showcase</h3>
         <p class="for">To present your business and be easy to find.</p>
-        <div class="price" data-base="5999"><span class="pv">€59.99</span> <small class="pu">incl. VAT / month</small></div>
-        <div class="ht">€49.99 excl. VAT (20% VAT)</div>
+        <div class="price" data-base="4999"><span class="pv">€49.99</span> <small class="pu">incl. VAT / month</small></div>
+        <div class="ht">€41.66 excl. VAT (20% VAT)</div>
         <div class="eq"></div>
         <ul>
           <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg>Presentation website of a few pages</li>
@@ -569,7 +569,7 @@ if(!rm&&'IntersectionObserver' in window){new IntersectionObserver(function(e){e
   /* Modes de règlement : 24 mois (référence), 12 mois (+15 %), comptant (22 mois pour 24) */
   var PAY = '24';
   /* Promo Vitrine : commandes jusqu'au 31/12/2026, prix valable sur les 12 premiers mois */
-  var PROMO = Date.now() < Date.parse('2027-01-01T00:00:00+01:00');
+  var PROMO = false; /* Vitrine : 49,99 € TTC/mois en permanence, plus de promo */
   var PROMO_VITRINE = {'24': 4999, '12': 5750, 'cash': 119978};
   var PROMO_CODES = {'24': 'VITRINE24', '12': 'VITRINE12', 'cash': 'VITRINECPT'};
   var NOTES = {
@@ -614,7 +614,7 @@ if(!rm&&'IntersectionObserver' in window){new IntersectionObserver(function(e){e
   try { if (/[?&]paiement=1/.test(location.search)) PAIEMENT_EN_LIGNE = true; } catch (e) {}
   var PAYLINKS = {
     'Essentiel': {'24': 'https://buy.stripe.com/4gM3cvam89NK49b7qm83C0c', '12': 'https://buy.stripe.com/cNi28rdyk8JG6hjdOK83C0d', 'cash': 'https://buy.stripe.com/5kQ00j51O3pm8pr11Y83C09'},
-    'Vitrine': {'24': 'https://buy.stripe.com/9B63cvdykaRObBDeSO83C0e', '12': 'https://buy.stripe.com/6oU6oH79W1he8pr26283C0f', 'cash': 'https://buy.stripe.com/cNi14ncug3pm7ln8uq83C0a'},
+    'Vitrine': {},
     'Agenda et réservations': {'24': 'https://buy.stripe.com/4gM9AT51O6By8prbGC83C0g', '12': 'https://buy.stripe.com/aFaaEXdyk4tq213eSO83C0h', 'cash': 'https://buy.stripe.com/6oUfZh79W5xubBDcKG83C0b'},
     'Boutique en ligne': {'24': 'https://buy.stripe.com/28E14ngKwf84eNPaCy83C06', '12': 'https://buy.stripe.com/00w14n0Ly9NKgVX26283C07', 'cash': 'https://buy.stripe.com/8x27sLgKw1he6hj11Y83C08'}
   };
@@ -629,7 +629,7 @@ if(!rm&&'IntersectionObserver' in window){new IntersectionObserver(function(e){e
   }
 
   /* Commande : même formulaire, avec récapitulatif et accord */
-  var PRICED = {'Essentiel': 2999, 'Vitrine': 5999, 'Agenda et réservations': 7999, 'Boutique en ligne': 8999};
+  var PRICED = {'Essentiel': 2999, 'Vitrine': 4999, 'Agenda et réservations': 7999, 'Boutique en ligne': 8999};
   var MODE_TXT = {'24': 'monthly, 24-month commitment', '12': 'monthly, 12-month commitment', 'cash': 'upfront for 24 months'}; var NOMS = {'Essentiel': 'Essentials', 'Vitrine': 'Showcase', 'Agenda et réservations': 'Calendar and bookings', 'Boutique en ligne': 'Online shop'};
   function recapText(){
     var sj = document.getElementById('sujet').value, md = document.getElementById('mode').value;
