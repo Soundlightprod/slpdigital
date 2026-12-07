@@ -377,3 +377,9 @@ h1 em,h2 em{font-weight:500;letter-spacing:-.01em}
 .of-box.dark li{color:var(--doux-nuit)}
 .of-steps{margin:0;padding-left:1.2em;color:var(--doux-nuit);line-height:1.6}
 .of-steps li{margin-bottom:10px;color:var(--doux-nuit)}
+
+/* Héros : téléphone cadré (capture mobile 314×520 affichée entière, sans rognage, et décalé du bord du cadre) */
+.stage .phone{left:10%;bottom:34px;width:142px;height:236px;padding:7px}
+.stage .phone .scr{border-radius:24px}
+.stage .phone .scr img{object-fit:cover;object-position:top center}
+@media(min-width:981px) and (max-width:1240px){.stage .rig{inset:70px 0 30px 0;scale:.7;transform-origin:50% 45%}.stage .phone{left:4%}}
