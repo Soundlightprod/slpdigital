@@ -383,3 +383,28 @@ h1 em,h2 em{font-weight:500;letter-spacing:-.01em}
 .stage .phone .scr{border-radius:24px}
 .stage .phone .scr img{object-fit:cover;object-position:top center}
 @media(min-width:981px) and (max-width:1240px){.stage .rig{inset:70px 0 30px 0;scale:.7;transform-origin:50% 45%}.stage .phone{left:4%}}
+
+/* ======== Raffinement éditorial (v9) : lignes fines, typographie, sans arches ni dépendance aux photos ======== */
+.stage{border-radius:18px}
+.stage::after{border-radius:12px;inset:12px}
+.fam-c{border-radius:4px;min-height:380px;padding:30px 26px 26px;justify-content:flex-start;box-shadow:none}
+.fam-c:hover{transform:translateY(-4px);box-shadow:0 30px 50px -34px rgba(41,40,36,.45)}
+.fam-n{text-align:left;margin:0;font:italic 500 1.5rem var(--edit);opacity:.75}
+.fam-c svg:first-of-type{margin:22px 0 6px;width:34px;height:34px}
+.fam-c h3,.fam-c strong,.fam-c p{text-align:left}
+.fam-c h3{font-size:1.65rem;margin-top:10px}
+.fam-go{justify-content:flex-start}
+@media(max-width:620px){.fam-c{border-radius:4px}}
+
+.pont-g{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border-top:1px solid rgba(166,138,104,.55);counter-reset:pt}
+.pont-g figure,.pont-g figure:nth-child(even){margin:0;aspect-ratio:auto;border-radius:0;box-shadow:none;background:transparent;min-height:250px;padding:26px 22px 30px;border-left:1px solid rgba(166,138,104,.28);display:flex;flex-direction:column;justify-content:flex-start;gap:56px;transition:background .5s}
+.pont-g figure:first-child{border-left:0}
+.pont-g figure:hover{transform:none;background:rgba(166,138,104,.1)}
+.pont-g figure::before{counter-increment:pt;content:"0" counter(pt);font:italic 500 1.5rem var(--edit);color:var(--bronze-l,#C9A97F)}
+.pont-g figure::after{display:none}
+.pont-g img{display:none}
+.pont-g figcaption{position:static;display:grid;gap:8px}
+.pont-g figcaption b{font:400 1.7rem/1.15 var(--titre);color:#F6EEDF;letter-spacing:-.01em}
+.pont-g figcaption span{font-size:.9rem;line-height:1.5;color:var(--doux-nuit)}
+@media(max-width:1000px){.pont-g{grid-template-columns:repeat(3,1fr)}.pont-g figure{border-top:1px solid rgba(166,138,104,.28)}.pont-g figure:nth-child(3n+1){border-left:0}}
+@media(max-width:700px){.pont-g{grid-template-columns:1fr}.pont-g figure,.pont-g figure:nth-child(even),.pont-g figure:last-child{border-left:0;border-top:1px solid rgba(166,138,104,.28);min-height:0;aspect-ratio:auto;flex-direction:row;align-items:baseline;gap:18px;padding:20px 4px;grid-column:auto}.pont-g figure:first-child{border-top:0}.pont-g figcaption b{font-size:1.4rem}}
