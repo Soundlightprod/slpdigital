@@ -356,3 +356,24 @@ h1 em,h2 em{font-weight:500;letter-spacing:-.01em}
 .crm-more{display:inline-flex;align-items:center;gap:8px;font:700 .78rem var(--corps);letter-spacing:.06em;color:var(--terracotta);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px}
 .crm-more svg{width:15px;height:15px}
 @media(max-width:900px){.crm-band{grid-template-columns:1fr;gap:14px}}
+
+/* Mentions de positionnement des offres */
+.plan .kicker{display:block;font:600 .64rem var(--corps);letter-spacing:.22em;text-transform:uppercase;color:var(--bronze-t);margin-bottom:8px}
+.plan.star .kicker{color:var(--bronze-l)}
+
+/* Opération de lancement */
+.launch{background:var(--champagne);padding:clamp(64px,8vw,110px) 0}
+.launch-in{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(32px,5vw,80px);align-items:center}
+.launch h2{margin-bottom:14px}
+.launch p{color:var(--doux-ivoire);max-width:34em;margin-bottom:26px}
+.launch ul{list-style:none;margin:0;padding:0;border-top:1px solid rgba(41,40,36,.25)}
+.launch li{display:flex;gap:14px;align-items:flex-start;padding:18px 0;border-bottom:1px solid rgba(41,40,36,.25);font-size:1.02rem;color:var(--anthracite)}
+.launch li svg{flex:0 0 20px;width:20px;height:20px;margin-top:4px;color:var(--terracotta)}
+@media(max-width:900px){.launch-in{grid-template-columns:1fr}}
+
+/* Espace privé : blocs sur fond sombre */
+.of-box.dark{background:var(--anthracite2);border:1px solid rgba(220,203,180,.16);color:#F4EFE6}
+.of-box.dark h3{color:#F4EFE6}
+.of-box.dark li{color:var(--doux-nuit)}
+.of-steps{margin:0;padding-left:1.2em;color:var(--doux-nuit);line-height:1.6}
+.of-steps li{margin-bottom:10px;color:var(--doux-nuit)}
