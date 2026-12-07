@@ -19,10 +19,12 @@
 <meta property="og:locale" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0A0820">
-<link rel="icon" type="image/png" href="/logo.png">
+<link rel="icon" type="image/png" href="/logo-warm.png">
 <link rel="preload" href="/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css?v=3">
+<link rel="stylesheet" href="/premium.css?v=1">
+<link rel="preload" href="/fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 
 <link rel="alternate" hreflang="fr" href="https://slpdigital.fr/">
 <link rel="alternate" hreflang="en" href="https://slpdigital.fr/en/">
@@ -34,7 +36,7 @@
 
 <header class="top">
   <div class="wrap nav">
-    <a class="brand" href="#top" aria-label="SLP Digital, home"><img src="/logo.png?v=6" alt="SLP Digital" width="76" height="46"></a>
+    <a class="brand" href="#top" aria-label="SLP Digital, home"><img src="/logo-warm.png?v=1" alt="SLP Digital" width="76" height="46"></a>
     <nav id="mainnav" aria-label="Main navigation">
       <a href="#methode">How it works</a>
       <a href="#formules">Plans</a>
@@ -121,6 +123,7 @@ if(!rm&&'IntersectionObserver' in window){new IntersectionObserver(function(e){e
 <section class="s s-nuit" id="atouts">
   <div class="wrap">
     <div class="s-head">
+      <span class="eyebrow">Everything included</span>
       <h2>Everything is included in your subscription</h2>
       <p>A fixed monthly price and a clear monthly bill. No design fee to finance, no separate hosting contract.</p>
     </div>
@@ -160,6 +163,7 @@ if(!rm&&'IntersectionObserver' in window){new IntersectionObserver(function(e){e
 <section class="s s-clair" id="methode">
   <div class="wrap">
     <div class="s-head">
+      <span class="eyebrow">How it works</span>
       <h2>From first conversation to launch</h2>
       <p>A simple process, with your approval at every step.</p>
     </div>
@@ -183,6 +187,7 @@ if(!rm&&'IntersectionObserver' in window){new IntersectionObserver(function(e){e
 <section class="s s-clair" id="formules">
   <div class="wrap">
     <div class="s-head">
+      <span class="eyebrow">The plans</span>
       <h2>Five plans, a fixed monthly price</h2>
       <p>Choose the level that suits your business. You can switch plans as your needs change.</p>
     </div>
@@ -214,7 +219,8 @@ if(!rm&&'IntersectionObserver' in window){new IntersectionObserver(function(e){e
         </div>
         <p class="of-more"><a href="/en/offres/essentiel">See plan details →</a></p>
       </article>
-      <article class="plan">
+      <article class="plan star">
+        <span class="tag">Most popular</span>
         <h3>Showcase</h3>
         <p class="for">To present your business and be easy to find.</p>
         <div class="price" data-base="5999"><span class="pv">€59.99</span> <small class="pu">incl. VAT / month</small></div>
@@ -229,13 +235,12 @@ if(!rm&&'IntersectionObserver' in window){new IntersectionObserver(function(e){e
           <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg>Hosting, backups and 10 updates a month</li>
         </ul>
         <div class="acts">
-          <a class="btn btn-dark" href="#contact" data-formule="Vitrine" data-commande="1">Order Showcase</a>
+          <a class="btn btn-go" href="#contact" data-formule="Vitrine" data-commande="1">Order Showcase</a>
           <a class="btn btn-line" href="#exemples" data-demo="vitrine">Try the example</a>
         </div>
         <p class="of-more"><a href="/en/offres/vitrine">See plan details →</a></p>
       </article>
-      <article class="plan star">
-        <span class="tag">Most popular</span>
+      <article class="plan">
         <h3>Calendar &amp; bookings</h3>
         <p class="for">For businesses that take appointments, bookings or quote requests.</p>
         <div class="price" data-base="7999"><span class="pv">€79.99</span> <small class="pu">incl. VAT / month</small></div>
@@ -249,7 +254,7 @@ if(!rm&&'IntersectionObserver' in window){new IntersectionObserver(function(e){e
           <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg>Social media integration</li>
         </ul>
         <div class="acts">
-          <a class="btn btn-go" href="#contact" data-formule="Agenda et réservations" data-commande="1">Order this plan</a>
+          <a class="btn btn-dark" href="#contact" data-formule="Agenda et réservations" data-commande="1">Order this plan</a>
           <a class="btn btn-line" href="#exemples" data-demo="agenda">Try the example</a>
         </div>
         <p class="of-more"><a href="/en/offres/agenda-reservations">See plan details →</a></p>
@@ -300,6 +305,7 @@ if(!rm&&'IntersectionObserver' in window){new IntersectionObserver(function(e){e
 <section class="s s-scene" id="exemples">
   <div class="wrap">
     <div class="s-head">
+      <span class="eyebrow">Portfolio</span>
       <h2>Our work and demos</h2>
       <p>Two live sites (Auberge Jolibois and SLP Store) and three fictional demos (Essentials site, booking and private area), clearly labelled. Click the preview to open it full screen and try it.</p>
     </div>
@@ -332,6 +338,7 @@ if(!rm&&'IntersectionObserver' in window){new IntersectionObserver(function(e){e
 <section class="s s-clair" id="questions">
   <div class="wrap">
     <div class="s-head">
+      <span class="eyebrow">FAQ</span>
       <h2>Frequently asked questions</h2>
     </div>
     <div class="faq">
@@ -405,7 +412,7 @@ if(!rm&&'IntersectionObserver' in window){new IntersectionObserver(function(e){e
 
 <footer>
   <div class="wrap">
-    <div style="display:flex;align-items:center;gap:18px"><img src="/logo.png?v=6" alt="SLP Digital" width="62" height="38"><span>SLP Digital, an SLP group brand<br>Websites and private areas</span></div>
+    <div style="display:flex;align-items:center;gap:18px"><img src="/logo-warm.png?v=1" alt="SLP Digital" width="62" height="38"><span>SLP Digital, an SLP group brand<br>Websites and private areas</span></div>
     <div><a href="mailto:contact@slpdigital.fr">contact@slpdigital.fr</a> · <a href="/en/offres/vitrine">Showcase</a> · <a href="/en/offres/agenda-reservations">Calendar &amp; bookings</a> · <a href="/en/offres/boutique-en-ligne">Shop</a> · <a href="/en/offres/espace-prive">Private area</a> · <a href="/en/restauration">Food and dining</a> · <a href="/en/artisans">Tradespeople</a> · <a href="/en/commercants">Retail</a> · <a href="/en/independants">Freelancers</a> · <a href="/en/coiffeurs-instituts">Hair and beauty</a> · <a href="/conditions-de-vente">Terms of sale</a> · <a href="/mentions-legales">Legal notice</a></div>
   </div>
 </footer>
