@@ -345,3 +345,14 @@ h1 em,h2 em{font-weight:500;letter-spacing:-.01em}
 .fam-cta .btn{min-height:46px;padding:0 24px;font-size:.88rem}
 .fam-note{font-size:.88rem;color:var(--doux-ivoire);margin:14px 0 0}
 @media(max-width:620px){.fam-cta{flex-direction:column;align-items:stretch}.fam-cta span{margin:0 0 4px}}
+
+/* Offre Création de CRM */
+.crm-band{display:grid;grid-template-columns:1fr auto auto;gap:28px;align-items:center;margin-top:22px;padding:26px 32px;border:1px solid var(--trait);border-radius:20px;background:var(--ivoire2)}
+.crm-k{font:600 1.5rem var(--titre);color:var(--anthracite)}
+.crm-band p{margin:4px 0 0;color:var(--doux-ivoire);font-size:.98rem}
+.crm-p strong{font:500 1.9rem var(--titre);color:var(--anthracite);white-space:nowrap}
+.crm-p small{font:500 .8rem var(--corps);color:var(--doux-ivoire)}
+.crm-a{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.crm-more{display:inline-flex;align-items:center;gap:8px;font:700 .78rem var(--corps);letter-spacing:.06em;color:var(--terracotta);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px}
+.crm-more svg{width:15px;height:15px}
+@media(max-width:900px){.crm-band{grid-template-columns:1fr;gap:14px}}
