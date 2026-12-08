@@ -700,22 +700,12 @@ if(!rm&&'IntersectionObserver' in window){new IntersectionObserver(function(e){e
 <script src="https://soundlightprod.fr/antispam.js" defer></script>
 <script>
 (function(){
-  var sid = sessionStorage.getItem('slp_visit_sid');
-  if (!sid){ sid = Date.now().toString(36) + Math.random().toString(36).slice(2); sessionStorage.setItem('slp_visit_sid', sid); }
-  (function(){try{if(/[?&]notrack=1/.test(location.search))localStorage.setItem("slp_notrack","1");if(/[?&]notrack=0/.test(location.search))localStorage.removeItem("slp_notrack");if(localStorage.getItem("slp_notrack"))return Promise.resolve();}catch(e){}return fetch.apply(window,arguments);})("https://soundlightprod.fr/api/track-visit", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ artist_slug: "accueil", session_id: sid, site: "digital", ref: document.referrer })
-  }).catch(function(){});
-})();
-
-(function(){
   document.querySelectorAll('.grid4 article').forEach(function(a){
     a.addEventListener('pointermove',function(e){var b=a.getBoundingClientRect();a.style.setProperty('--mx',(e.clientX-b.left)+'px');a.style.setProperty('--my',(e.clientY-b.top)+'px');});
   });
 })();
 </script>
-<script src="/suivi.js" defer></script>
+<script src="/suivi.js?v=2" defer></script>
 <script>
 (function(){var d=document;if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
 d.documentElement.classList.add('pm-js');
