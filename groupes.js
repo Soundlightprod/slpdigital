@@ -5,15 +5,23 @@
   function nouvelleCle(){ return 'ga-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10); }
   var cle = nouvelleCle(), sending = false, sid = '';
   try { sid = sessionStorage.getItem('slp_visit_sid') || ''; } catch (e) {}
-  /* Paiement en ligne (Stripe), comme les autres offres. Montants : 34,99 / 59,99 / 99,99 € TTC par mois. */
+  /* Paiement en ligne (Stripe), comme les autres offres. Montants TTC par mois, selon l'engagement. */
   var PAYLINKS = {
-    'STARTER': ['https://buy.stripe.com/fZu8wP65S9NK49baCy83C0r', '34,99'],
-    'CONNECTED': ['https://buy.stripe.com/eVq9AT79WaROaxz8uq83C0s', '59,99'],
-    'PREMIUM': ['https://buy.stripe.com/cNibJ10LyaRO6hjh0W83C0t', '99,99']
+    '24': {
+      'STARTER': ['https://buy.stripe.com/fZu8wP65S9NK49baCy83C0r', '34,99'],
+      'CONNECTED': ['https://buy.stripe.com/eVq9AT79WaROaxz8uq83C0s', '59,99'],
+      'PREMIUM': ['https://buy.stripe.com/cNibJ10LyaRO6hjh0W83C0t', '99,99']
+    },
+    '12': {
+      'STARTER': ['https://buy.stripe.com/3cI6oH2TGgc835726283C0u', '49,00'],
+      'CONNECTED': ['https://buy.stripe.com/00w7sLcug2li49b3a683C0v', '69,00'],
+      'PREMIUM': ['https://buy.stripe.com/28E8wPgKw9NK0WZh0W83C0w', '119,00']
+    }
   };
+  function choix(){ return (PAYLINKS[f.elements.mode.value] || {})[f.elements.formule.value]; }
   var payNext = document.getElementById('payNext'), recap = document.getElementById('recap');
-  function commande(){ return f.elements.mode.value === '24' && !!PAYLINKS[f.elements.formule.value]; }
-  function texteRecap(){ var n = f.elements.formule.value; return n + ' : ' + PAYLINKS[n][1] + ' € TTC par mois, engagement de 24 mois.'; }
+  function commande(){ return !!choix(); }
+  function texteRecap(){ var n = f.elements.formule.value; return n + ' : ' + choix()[1] + ' € TTC par mois, engagement de ' + f.elements.mode.value + ' mois.'; }
   function maj(){
     var o = commande();
     recap.textContent = o ? texteRecap() : ''; recap.classList.toggle('show', o);
@@ -58,7 +66,7 @@
     ev.preventDefault();
     if (sending || !valider()) return;
     sending = true; go.disabled = true; st.className = 'status'; payNext.classList.remove('show');
-    var lien = commande() ? PAYLINKS[val('formule')][0] : '';
+    var lien = commande() ? choix()[0] : '';
     var message = [(lien ? '[COMMANDE] ' + texteRecap() + '\n' : '') + 'Demande « Groupes & artistes »', 'Groupe : ' + val('groupe'), 'Nombre de musiciens : ' + val('musiciens'), 'Formule souhaitée : ' + val('formule'),
       'Site existant : ' + (siteSansLien(val('siteactuel')) || 'non indiqué'), 'Consentement données personnelles : oui', '', 'Besoins particuliers : ' + (val('besoins') || 'non précisés')].join('\n');
     fetch('https://soundlightprod.fr/api/contact', {
