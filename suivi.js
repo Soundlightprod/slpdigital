@@ -18,7 +18,7 @@
     try {
       var q = new URLSearchParams(location.search), s = q.get('utm_source') || (q.get('utm_medium') === 'email' ? 'email' : '');
       var net = function (v) { return v.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''); };
-      if (s) { var c = net(q.get('utm_campaign') || '').slice(0, 50); return 'https://emailing-' + net(s) + (c ? '.' + c : '') + '/'; }
+      if (s) { var c = net((q.get('utm_campaign') || '') + (s === 'meta' && q.get('utm_content') ? '-' + q.get('utm_content') : '')).slice(0, 50); return 'https://emailing-' + net(s) + (c ? '.' + c : '') + '/'; }
     } catch (e) {}
     return document.referrer;
   }
