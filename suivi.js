@@ -25,7 +25,7 @@
   post('track-visit', { artist_slug: slug, session_id: sid, site: 'digital', lang: /^\/en(\/|$)/.test(location.pathname) ? 'en' : 'fr', ref: provenance() });
   if (demo) return;
   var last = '';
-  function ev(action) { var k = action + Date.now().toString().slice(0, -3); if (k === last) return; last = k; post('contact-event', { action: action, page: slug, session_id: sid, site: 'digital' }); }
+  function ev(action) { var k = action + Date.now().toString().slice(0, -3); if (k === last) return; last = k; if (window.slpPixel) window.slpPixel(action); post('contact-event', { action: action, page: slug, session_id: sid, site: 'digital' }); }
   document.addEventListener('click', function (e) {
     var el = e.target && e.target.closest && e.target.closest('a[href], button[data-commande], a[data-commande]');
     if (!el) return;
