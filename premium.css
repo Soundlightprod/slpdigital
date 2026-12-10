@@ -448,3 +448,7 @@ h1 em,h2 em{font-weight:500;letter-spacing:-.01em}
 .fam-c svg:first-of-type,.fam-3 svg:first-of-type,.fam-4 svg:first-of-type{display:none}
 .fam-go svg{display:block;width:16px;height:16px;margin:0;color:inherit}
 .fam-c .fam-go svg:first-of-type{display:block}
+
+/* Menu : cinq entrées avec « Groupes & artistes » */
+.nav nav a{white-space:nowrap}
+@media(min-width:861px) and (max-width:1080px){.nav nav{gap:16px}.nav nav a{letter-spacing:.06em}.nav nav a.btn{padding:0 16px}}
