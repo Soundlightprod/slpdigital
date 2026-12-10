@@ -69,3 +69,5 @@ form.f .field.chk label{color:var(--anthracite)}
 .s-nuit .ga-list li{color:#F6EEDF}
 .s-nuit .ga-list span{color:var(--doux-nuit);opacity:1}
 .ga-pc .ga-date{padding-left:9cqw}
+.f .recap{background:#fff;border-color:var(--champagne2);color:var(--anthracite)}
+.f .paynext p{color:var(--doux-ivoire)}
