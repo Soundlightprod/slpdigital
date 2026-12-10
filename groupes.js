@@ -5,15 +5,15 @@
   function nouvelleCle(){ return 'ga-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10); }
   var cle = nouvelleCle(), sending = false, sid = '';
   try { sid = sessionStorage.getItem('slp_visit_sid') || ''; } catch (e) {}
-  /* Paiement en ligne (Stripe), comme les autres offres. Montants : 59,88 / 107,88 / 155,88 € TTC par mois. */
+  /* Paiement en ligne (Stripe), comme les autres offres. Montants : 34,99 / 59,99 / 99,99 € TTC par mois. */
   var PAYLINKS = {
-    'STARTER': ['https://buy.stripe.com/14A28ram8gc8dJLaCy83C0o', '59,88'],
-    'CONNECTED': ['https://buy.stripe.com/4gMcN565SaRO8pr7qm83C0p', '107,88'],
-    'PREMIUM': ['https://buy.stripe.com/14A9AT0Ly0dacFHcKG83C0q', '155,88']
+    'STARTER': ['https://buy.stripe.com/fZu8wP65S9NK49baCy83C0r', '34,99'],
+    'CONNECTED': ['https://buy.stripe.com/eVq9AT79WaROaxz8uq83C0s', '59,99'],
+    'PREMIUM': ['https://buy.stripe.com/cNibJ10LyaRO6hjh0W83C0t', '99,99']
   };
   var payNext = document.getElementById('payNext'), recap = document.getElementById('recap');
-  function commande(){ return f.elements.mode.value === '12' && !!PAYLINKS[f.elements.formule.value]; }
-  function texteRecap(){ var n = f.elements.formule.value; return n + ' : ' + PAYLINKS[n][1] + ' € TTC par mois, engagement de 12 mois.'; }
+  function commande(){ return f.elements.mode.value === '24' && !!PAYLINKS[f.elements.formule.value]; }
+  function texteRecap(){ var n = f.elements.formule.value; return n + ' : ' + PAYLINKS[n][1] + ' € TTC par mois, engagement de 24 mois.'; }
   function maj(){
     var o = commande();
     recap.textContent = o ? texteRecap() : ''; recap.classList.toggle('show', o);
@@ -28,7 +28,7 @@
   }
   f.elements.formule.addEventListener('change', maj);
   f.elements.mode.addEventListener('change', maj);
-  document.querySelectorAll('[data-ga]').forEach(function(a){ a.addEventListener('click', function(){ f.elements.formule.value = a.dataset.ga; f.elements.mode.value = '12'; maj(); }); });
+  document.querySelectorAll('[data-ga]').forEach(function(a){ a.addEventListener('click', function(){ f.elements.formule.value = a.dataset.ga; f.elements.mode.value = '24'; maj(); }); });
   maj();
   function setErr(c, m){ var e = document.getElementById('e-' + c), el = f.elements[c]; if (e) e.textContent = m || ''; if (el) { if (m) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid'); } }
   function show(k, t){ st.className = 'status show ' + k; st.textContent = t; }
