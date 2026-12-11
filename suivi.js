@@ -24,6 +24,15 @@
   }
   post('track-visit', { artist_slug: slug, session_id: sid, site: 'digital', lang: /^\/en(\/|$)/.test(location.pathname) ? 'en' : 'fr', ref: provenance() });
   if (demo) return;
+  // Clics vers un autre site (boutique, exemples, réseaux…) : page de départ et adresse visée, sans paramètres.
+  function lien(e) {
+    if (e.type === 'auxclick' && e.button !== 1) return;
+    var a = e.target && e.target.closest && e.target.closest('a[href]');
+    if (!a || !/^https?:$/.test(a.protocol) || a.hostname.replace(/^www\./, '') === location.hostname.replace(/^www\./, '')) return;
+    post('contact-event', { action: 'lien', page: slug, destination: a.hostname.replace(/^www\./, '') + a.pathname, session_id: sid, site: 'digital' });
+  }
+  document.addEventListener('click', lien, true);
+  document.addEventListener('auxclick', lien, true);
   var last = '';
   function ev(action) { var k = action + Date.now().toString().slice(0, -3); if (k === last) return; last = k; if (window.slpPixel) window.slpPixel(action); post('contact-event', { action: action, page: slug, session_id: sid, site: 'digital' }); }
   document.addEventListener('click', function (e) {
