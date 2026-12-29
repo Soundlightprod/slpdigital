@@ -4,6 +4,8 @@
   var API = 'https://soundlightprod.fr/api/';
   var me = document.currentScript || document.querySelector('script[src="/suivi.js"]'), page = (me && me.getAttribute('data-page')) || '';
   var skip = false;
+  // Cookie déposé par /mes-visites (400 jours) : rétablit l'exclusion si le navigateur a effacé le localStorage.
+  try { if (/[?&]notrack=0/.test(location.search)) document.cookie = 'slp_notrack=; Path=/; Max-Age=0; Secure; SameSite=Lax'; else if (/(?:^|; )slp_notrack=1(?:;|$)/.test(document.cookie)) localStorage.setItem('slp_notrack', '1'); } catch (e) {}
   try { if (/[?&]notrack=1/.test(location.search)) localStorage.setItem('slp_notrack', '1'); if (/[?&]notrack=0/.test(location.search)) localStorage.removeItem('slp_notrack'); skip = !!localStorage.getItem('slp_notrack'); } catch (e) {}
   if (skip) return;
   // Pages de démonstration : seule la visite compte (coordonnées fictives), et rien depuis l'aperçu intégré à l'accueil.
